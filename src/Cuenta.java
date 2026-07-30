@@ -23,6 +23,31 @@ public class Cuenta {
     } finally{
       mostrarSaldo();
     }
+  }
+
+  //Inciso 7
+  void retirar(){
+    Scanner sc = new Scanner(System.in);
+    System.out.println("      RETIRAR");
+    System.out.print("Monto : Q. " );
+    float monto = sc.nextFloat();
+    try {
+      if (monto < 0){
+        sc.close();
+        throw new IllegalArgumentException("El monto ingresado es negativo, no es valido");
+      }
+      else if(monto>saldo) {
+        sc.close();
+        throw new IllegalArgumentException("El monto ingresado es mayor que el saldo de la cuenta, ingrese uno menor.");
+      }
+      else{
+        saldo -= monto;
+      }
+    } catch (IllegalArgumentException e) {
+      System.out.println("Error " + e.getMessage());
+    } finally{
+      mostrarSaldo();
+    }
 
     
   }
@@ -34,5 +59,6 @@ public class Cuenta {
   public static void main(String[] args) {
     Cuenta cuenta1 = new Cuenta();
     cuenta1.depositar();
+    cuenta1.retirar();
   }
 }
