@@ -79,7 +79,5 @@ public class Excepciones {
         throw new IllegalArgumentException("La edad no puede ser negativa.");
       }
     }
-  
-
 
 }
