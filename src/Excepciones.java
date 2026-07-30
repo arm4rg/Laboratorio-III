@@ -33,12 +33,53 @@ public class Excepciones {
     } catch (java.lang.NumberFormatException e) {
       System.out.println("A ingresado caracteres invalidos a la cadena de numeros.");
       System.out.println("El error especifico es: " +e.getMessage());   //Para mostrar mensaje personalizado 
-    } finally{
       System.out.println("Por favor ingrese otra cadena de numeros (enteros o decimales) nuevamente...");
+    } finally{
+      System.out.println("Saliendo del sistema....");
+      scanner.nextLine();
     }
     
-    //Inciso 
-    
+    //Inciso 6
+    float number;
+    try {
+       System.out.print("Ingrese un numero positivo: ");
+      number = scanner.nextFloat();
+    //Inciso 7
+      validarPositivo(number);
+      System.out.println("Numero valido: " +number);
+    //Inciso 8
+    } catch (IllegalArgumentException e) {
+      System.out.println("Ha ocurrido un error, el numero no es positivo, " +e.getMessage());
+    }
    
+
+    //Inciso 9
+    try {
+      System.out.print("Ingrese su edad: ");
+      int edad = scanner.nextInt();
+      validarEdad(edad);
+      System.out.println("Su edad es: " +edad + " anios");
+    } catch (IllegalArgumentException e) {
+      System.out.println("Error " +e.getMessage());
+    }
+    
+
   }
+
+    //Metodo inciso 7
+    static void validarPositivo(float numero){
+      if (numero < 0){
+        throw new IllegalArgumentException(" el numero ingresado es negativo");
+      }
+    }
+
+    //metodo Inciso 9
+    static void validarEdad(int edad){
+      if (edad < 0){
+        throw new IllegalArgumentException("La edad no puede ser negativa.");
+      }
+    }
+  
+
+
 }
