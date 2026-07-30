@@ -1,3 +1,4 @@
+package Nivel1;
 import java.util.Scanner;
 
 public class Excepciones {
