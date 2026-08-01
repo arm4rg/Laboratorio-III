@@ -7,6 +7,8 @@ public class Excepciones {
 
     //Inciso 1
     int num1 = 10, num2 = 0;
+
+    System.out.println("Inciso 1");
     try {
       int division = num1/num2;
       System.out.println("Resultado = " +division);
@@ -14,7 +16,9 @@ public class Excepciones {
       System.out.println("Ha ocurrido un problema, no se puede dividir entre 0");
     }
 
+    //inciso 2
     float numero;
+    System.out.println("Inciso 2");
     System.out.print("Ingrese un numero: ");
     try {
       numero = scanner.nextFloat();
@@ -80,5 +84,28 @@ public class Excepciones {
         throw new IllegalArgumentException("La edad no puede ser negativa.");
       }
     }
+
+    //Inciso 10
+    static void validarPass(String password) throws Exception{
+      try {
+        if(password.length()<8){
+          throw new Exception("La contrasena debe tener al menos 8 caracteres");
+        }
+      } catch (Exception e) {
+        System.out.println("La contrasena es valida, bienvenido");
+      }
+    }
+
+    static void recibirPass(){
+      try {
+        System.out.print("Ingrese una contrasena: ");
+        String password = scanner.nextLine();
+        validarPass(password);
+      } catch (Exception e) {
+        System.out.println("Error: " +e.getMessage());
+      }
+        
+    }
+
 
 }
