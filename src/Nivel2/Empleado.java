@@ -18,6 +18,7 @@ public class Empleado {
   }
   
   public static void main(String[] args) {
-    
+    Empleado empleado1 = new Empleado("Jorge", 2500f);
+    empleado1.mostrarDatos();
   }
 }
