@@ -23,6 +23,7 @@ public class Producto {
   }
 
   public static void main(String[] args) {
+    //inciso 15 Creando lista de productos
     Producto[] productos = new Producto[5];
 
     for (int i = 0; i < productos.length; i++) {
